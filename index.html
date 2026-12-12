@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8dcc7">
+  <title>明天会更好｜给明天的自己留一件小事</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Spectral:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --oat: #e8dcc7;
+      --oat-deep: #d9c9ad;
+      --moss: #53684a;
+      --moss-dark: #2e4034;
+      --clay: #bf775b;
+      --ink: #26362c;
+      --muted: #687367;
+      --line: rgba(46, 64, 52, .15);
+      --surface: #f0e7d7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--oat);
+      color: var(--ink);
+      font-family: "DM Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+
+    .page-shell { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+
+    .topbar {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--moss-dark); text-decoration: none; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(46,64,52,.28); border-radius: 50%; }
+    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: .01em; }
+    .top-note { color: var(--muted); font-size: 13px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(340px, .82fr);
+      gap: clamp(48px, 8vw, 112px);
+      align-items: center;
+      padding-block: 74px 82px;
+    }
+
+    .intro { max-width: 530px; }
+    h1 {
+      max-width: 560px;
+      margin: 0;
+      color: var(--moss-dark);
+      font-family: "Spectral", Georgia, serif;
+      font-size: clamp(54px, 7.2vw, 88px);
+      font-weight: 600;
+      letter-spacing: -.055em;
+      line-height: .99;
+      text-wrap: balance;
+    }
+    .intro-copy { max-width: 415px; margin: 24px 0 0; color: #586257; font-size: 17px; line-height: 1.8; text-wrap: pretty; }
+
+    .journal { margin-top: 42px; }
+    .section-heading { margin: 0; color: var(--moss-dark); font-size: 15px; font-weight: 700; }
+    .prompt { margin: 8px 0 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .mood-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .mood-button, .suggestion {
+      min-height: 40px;
+      border: 1px solid rgba(46,64,52,.21);
+      border-radius: 999px;
+      background: transparent;
+      color: #465347;
+      font-size: 13px;
+      padding: 0 15px;
+    }
+    .mood-button[aria-pressed="true"] { border-color: var(--moss); background: var(--moss); color: #fffaf1; }
+
+    .plan-card {
+      margin-top: 27px;
+      padding: 22px;
+      border: 1px solid rgba(46,64,52,.14);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: 0 1px 2px 0 rgba(38, 54, 44, .06), 0 1px 3px 0 rgba(38, 54, 44, .1);
+    }
+    .plan-label { display: block; margin-bottom: 11px; color: var(--moss-dark); font-size: 14px; font-weight: 700; }
+    .plan-input {
+      width: 100%;
+      min-height: 54px;
+      border: 1px solid rgba(46,64,52,.2);
+      border-radius: 12px;
+      background: #f7f0e4;
+      color: var(--ink);
+      padding: 0 15px;
+      font-size: 14px;
+    }
+    .plan-input::placeholder { color: #899084; }
+    .suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .suggestion { min-height: 34px; padding-inline: 12px; border-color: transparent; background: #e4d8c2; color: #52604f; font-size: 12px; }
+    .suggestion:hover, .mood-button:hover { border-color: var(--moss); }
+    .save-row { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+    .save-button {
+      min-height: 48px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--moss-dark);
+      color: #fffaf1;
+      padding: 0 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .save-button:disabled { cursor: not-allowed; background: #a1a99b; }
+    .save-status { min-height: 20px; color: var(--moss-dark); font-size: 12px; line-height: 1.5; }
+
+    .art-card {
+      position: relative;
+      min-height: 530px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 220px 220px 24px 24px;
+      background: #71816b;
+      padding: 31px 32px 29px;
+      isolation: isolate;
+    }
+    .art-card::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      content: "";
+      opacity: .16;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+    .art-top { display: flex; align-items: center; justify-content: space-between; color: #f6eedf; font-size: 12px; }
+    .art-tag { border: 1px solid rgba(255,250,241,.5); border-radius: 999px; padding: 7px 11px; }
+    .art-illustration { position: absolute; inset: 74px 0 114px; width: 100%; height: calc(100% - 188px); z-index: -1; }
+    .art-caption { max-width: 260px; color: #fff8ea; font-family: "Spectral", Georgia, serif; font-size: 29px; line-height: 1.32; text-wrap: balance; }
+    .art-caption span { color: #f4c7a8; }
+    .art-foot { margin-top: 14px; color: rgba(255,248,234,.77); font-size: 12px; }
+
+    .page-foot { display: flex; justify-content: space-between; gap: 20px; padding: 19px 0 25px; border-top: 1px solid var(--line); color: #6c756a; font-size: 12px; }
+
+    @media (max-width: 820px) {
+      .page-shell { width: min(100% - 40px, 620px); }
+      .topbar { height: 72px; }
+      .top-note { max-width: 180px; text-align: right; }
+      .layout { grid-template-columns: 1fr; gap: 42px; padding-block: 54px 56px; }
+      .intro { max-width: none; }
+      h1 { font-size: clamp(58px, 13vw, 78px); }
+      .journal { margin-top: 34px; }
+      .art-card { width: min(100%, 480px); min-height: 460px; justify-self: center; border-radius: 210px 210px 22px 22px; }
+      .art-illustration { inset-block: 66px 100px; height: calc(100% - 166px); }
+      .page-foot { flex-direction: column; gap: 6px; }
+    }
+
+    @media (max-width: 420px) {
+      .page-shell { width: calc(100% - 32px); }
+      .top-note { font-size: 11px; }
+      .layout { padding-top: 43px; }
+      .intro-copy { font-size: 15px; }
+      .plan-card { padding: 18px; }
+      .save-row { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .art-card { min-height: 410px; padding-inline: 24px; }
+      .art-caption { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="明天会更好首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <path d="M4 15.5c2.8-4.7 5.5-7.1 8-7.1 2.9 0 4.5 2.3 8 2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M4 19c2.8-4.7 5.5-7.1 8-7.1 2.9 0 4.5 2.3 8 2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="17.8" cy="5.5" r="2.2" fill="#bf775b"/>
+          </svg>
+        </span>
+        <span class="brand-name">明天会更好</span>
+      </a>
+      <span class="top-note">给今天一点空间，给明天一个开始</span>
+    </header>
+
+    <main class="layout" id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">明天<br>会更好。</h1>
+        <p class="intro-copy">不用一下子改变很多。先为明天，留一件做得到的小事。</p>
+
+        <section class="journal" aria-labelledby="mood-title">
+          <h2 class="section-heading" id="mood-title">此刻的你，感觉如何？</h2>
+          <p class="prompt">选一个最接近的就好。</p>
+          <div class="mood-list" role="group" aria-label="选择此刻的心情">
+            <button class="mood-button" type="button" aria-pressed="false">平靜</button>
+            <button class="mood-button" type="button" aria-pressed="false">有点累</button>
+            <button class="mood-button" type="button" aria-pressed="false">还有期待</button>
+          </div>
+        </section>
+
+        <form class="plan-card" id="plan-form">
+          <label class="plan-label" for="plan-input">明天想为自己做的一件小事</label>
+          <input class="plan-input" id="plan-input" name="plan" maxlength="100" placeholder="例如：下班后散步十分钟" autocomplete="off">
+          <div class="suggestions" aria-label="小事灵感">
+            <button class="suggestion" type="button">早点休息</button>
+            <button class="suggestion" type="button">出去走一走</button>
+            <button class="suggestion" type="button">好好吃顿饭</button>
+          </div>
+          <div class="save-row">
+            <button class="save-button" id="save-button" type="submit" disabled>保存给明天</button>
+            <span class="save-status" id="save-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <aside class="art-card" aria-label="山间日出的插画与一句鼓励">
+        <div class="art-top">
+          <span>写给明天的自己</span>
+          <span class="art-tag">慢慢来</span>
+        </div>
+        <svg class="art-illustration" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="太阳升起，光照在远山和一条蜿蜒的小路上">
+          <circle cx="250" cy="205" r="94" fill="#dfad76"/>
+          <path d="M0 285 98 181l100 115 88-99 112 121 102-104v286H0Z" fill="#8e9a78"/>
+          <path d="m0 344 137-119 109 109 109-100 145 133v133H0Z" fill="#62765d"/>
+          <path d="M0 394c79-28 135-29 200 5s102 39 165 9 94-34 135-28v120H0Z" fill="#405b4c"/>
+          <path d="M282 500c-25-75-20-122 10-167 28-43 21-78-10-116 51 37 72 81 53 123-21 47-51 85-53 160Z" fill="#d7c1a0"/>
+          <path d="M0 428c73-13 133-7 202 12M0 452c73-13 133-7 202 12M371 414c49-12 89-12 129-5" fill="none" stroke="#bac1a3" stroke-width="2" opacity=".5"/>
+          <path d="M84 209c12-18 22-27 32-32m260 77c13-17 25-24 38-28" fill="none" stroke="#52684e" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+        </svg>
+        <div>
+          <div class="art-caption">把日子过小一点，<br><span>明天就会近一点。</span></div>
+          <div class="art-foot">每一步都算数。</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="page-foot">
+      <span>不必急着抵达，先好好走今天。</span>
+      <span>你的明天，从一件小事开始。</span>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.querySelector("#plan-form");
+    const input = document.querySelector("#plan-input");
+    const saveButton = document.querySelector("#save-button");
+    const saveStatus = document.querySelector("#save-status");
+    const moodButtons = [...document.querySelectorAll(".mood-button")];
+    const suggestions = [...document.querySelectorAll(".suggestion")];
+    const storageKey = "tomorrow-note-v1";
+
+    function updateSaveButton() {
+      saveButton.disabled = input.value.trim().length === 0;
+    }
+
+    input.addEventListener("input", updateSaveButton);
+
+    suggestions.forEach((button) => {
+      button.addEventListener("click", () => {
+        input.value = button.textContent.trim();
+        updateSaveButton();
+        input.focus();
+      });
+    });
+
+    moodButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        moodButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      });
+    });
+
+    try {
+      const savedNote = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (savedNote && typeof savedNote.plan === "string") {
+        input.value = savedNote.plan;
+        saveStatus.textContent = "已保存。想改变内容，随时可以更新。";
+        updateSaveButton();
+        if (savedNote.mood) {
+          const selectedMood = moodButtons.find((button) => button.textContent.trim() === savedNote.mood);
+          if (selectedMood) selectedMood.setAttribute("aria-pressed", "true");
+        }
+      }
+    } catch {
+      saveStatus.textContent = "此浏览器无法读取先前的记录。";
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const plan = input.value.trim();
+      if (!plan) return;
+      const mood = moodButtons.find((button) => button.getAttribute("aria-pressed") === "true")?.textContent.trim() || "";
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ plan, mood }));
+        saveStatus.textContent = "已保存到此浏览器。下次打开页面就能看到。";
+      } catch {
+        saveStatus.textContent = "此浏览器无法保存。请把这件小事记在身边。";
+      }
+    });
+  </script>
+</body>
+</html>
